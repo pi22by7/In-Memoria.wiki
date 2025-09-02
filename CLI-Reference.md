@@ -46,6 +46,7 @@ in-memoria server
 ```
 
 #### Server Output
+
 ```bash
 $ in-memoria server
 
@@ -72,6 +73,7 @@ in-memoria setup --interactive
 ```
 
 #### Setup Process
+
 ```bash
 $ in-memoria setup --interactive
 
@@ -125,6 +127,7 @@ Examples:
 ```
 
 #### Learning Process Output
+
 ```bash
 $ in-memoria learn ./my-project
 
@@ -152,6 +155,7 @@ Examples:
 ```
 
 #### Analysis Output
+
 ```bash
 $ in-memoria analyze ./my-project
 
@@ -200,6 +204,7 @@ Examples:
 ```
 
 #### Watcher Output
+
 ```bash
 $ in-memoria watch ./my-project
 
@@ -227,6 +232,7 @@ Examples:
 ```
 
 #### Initialization Output
+
 ```bash
 $ in-memoria init ./my-project
 
@@ -266,6 +272,7 @@ Examples:
 ```
 
 #### Debug Output
+
 ```bash
 $ in-memoria debug --verbose
 
@@ -334,7 +341,7 @@ The following environment variables are supported:
 # OpenAI Integration (optional)
 OPENAI_API_KEY          # OpenAI API key for enhanced vector embeddings
 
-# ChromaDB Integration (optional)  
+# ChromaDB Integration (optional)
 CHROMA_HOST            # ChromaDB host (default: http://localhost:8000)
 ```
 
@@ -369,6 +376,7 @@ In Memoria creates a `.in-memoria/config.json` file in your project:
 ## Database and Storage
 
 ### Database Location
+
 - **Project Database**: `./in-memoria.db` (in project root)
 - **Configuration**: `./.in-memoria/config.json`
 - **Environment**: `./.in-memoria/.env` (if created)
@@ -377,20 +385,21 @@ In Memoria creates a `.in-memoria/config.json` file in your project:
 
 Default patterns based on detected languages:
 
-| Language   | Patterns                    |
-|------------|----------------------------|
-| TypeScript | `**/*.ts`, `**/*.tsx`      |
-| JavaScript | `**/*.js`, `**/*.jsx`      |
-| Python     | `**/*.py`                  |
-| Rust       | `**/*.rs`                  |
-| Go         | `**/*.go`                  |
-| Java       | `**/*.java`                |
-| C          | `**/*.c`, `**/*.h`         |
-| C++        | `**/*.cpp`, `**/*.hpp`     |
+| Language   | Patterns               |
+| ---------- | ---------------------- |
+| TypeScript | `**/*.ts`, `**/*.tsx`  |
+| JavaScript | `**/*.js`, `**/*.jsx`  |
+| Python     | `**/*.py`              |
+| Rust       | `**/*.rs`              |
+| Go         | `**/*.go`              |
+| Java       | `**/*.java`            |
+| C          | `**/*.c`, `**/*.h`     |
+| C++        | `**/*.cpp`, `**/*.hpp` |
 
 ### Ignored Paths
 
 Default ignored patterns:
+
 - `**/node_modules/**` - Dependencies
 - `**/.git/**` - Version control
 - `**/dist/**` - Build output
@@ -462,12 +471,14 @@ in-memoria analyze
 ## Tips and Best Practices
 
 ### Performance Tips
+
 1. **Use setup wizard**: `in-memoria setup --interactive` for optimal configuration
 2. **Watch selectively**: File watcher is most efficient with focused patterns
 3. **Regular analysis**: Run `in-memoria analyze` to see insights without full learning
 4. **Debug issues**: Use `in-memoria debug --verbose` for troubleshooting
 
 ### Integration Tips
+
 1. **Environment variables**: Set `OPENAI_API_KEY` for enhanced embeddings
 2. **Gitignore**: Setup adds appropriate entries automatically
 3. **Team usage**: Share `.in-memoria/config.json` but not the database file

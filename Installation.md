@@ -5,13 +5,16 @@ This guide covers installing In Memoria on Windows, macOS, and Linux systems.
 ## Prerequisites
 
 ### System Requirements
+
 - **Node.js 18+** (20 LTS or 24+ recommended)
 - **2GB RAM** minimum (4GB recommended for large codebases)
 - **100MB disk space** for installation
 - **Additional disk space** for codebase intelligence (varies by project size)
 
 ### Supported Platforms
-In-Memoria uses platform-specific native binaries via optional dependencies:
+
+In Memoria uses platform-specific native binaries via optional dependencies:
+
 - **Linux**: x64 GNU libc (`@in-memoria/linux-x64`)
 - **macOS**: x64 Intel (`@in-memoria/darwin-x64`) and ARM64 Apple Silicon (`@in-memoria/darwin-arm64`)
 - **Windows**: x64 MSVC (`@in-memoria/win32-x64`)
@@ -34,9 +37,10 @@ in-memoria --version
 ```
 
 **Note:** Installation automatically:
+
 1. Downloads platform-specific native binary (`@in-memoria/[platform]`)
-2. Rebuilds `better-sqlite3` for your system via postinstall script
-3. Installs tree-sitter parsers for JavaScript, TypeScript, Python, and Rust
+2. Rebuilds `better-sqlite3` for your system via postinstall script  
+3. Installs Tree-sitter parsers for JavaScript, TypeScript, Python, and Rust
 
 ### Project-Specific Installation
 
@@ -66,6 +70,7 @@ npx in-memoria@latest server
 ### Linux Installation
 
 #### Ubuntu/Debian
+
 ```bash
 # Update package list
 sudo apt update
@@ -82,16 +87,18 @@ in-memoria --version
 ```
 
 #### RHEL/CentOS/Fedora
+
 ```bash
 # Install Node.js via NodeSource
 curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo bash -
 sudo dnf install -y nodejs npm
 
-# Install In Memoria  
+# Install In Memoria
 npm install -g in-memoria
 ```
 
 #### Arch Linux
+
 ```bash
 # Install Node.js
 sudo pacman -S nodejs npm
@@ -103,6 +110,7 @@ npm install -g in-memoria
 ### macOS Installation
 
 #### Using Homebrew (Recommended)
+
 ```bash
 # Install Node.js
 brew install node@20
@@ -112,6 +120,7 @@ npm install -g in-memoria
 ```
 
 #### Using Node Version Manager (nvm)
+
 ```bash
 # Install nvm
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
@@ -125,6 +134,7 @@ npm install -g in-memoria
 ```
 
 #### Direct Download
+
 ```bash
 # Download and install Node.js from nodejs.org
 # Then install In Memoria
@@ -134,6 +144,7 @@ npm install -g in-memoria
 ### Windows Installation
 
 #### Using Node.js Installer (Recommended)
+
 1. Download Node.js 20 LTS from [nodejs.org](https://nodejs.org/)
 2. Run the installer (includes npm)
 3. Open Command Prompt or PowerShell as Administrator
@@ -144,6 +155,7 @@ npm install -g in-memoria
 ```
 
 #### Using Chocolatey
+
 ```powershell
 # Install Chocolatey first, then:
 choco install nodejs
@@ -153,6 +165,7 @@ npm install -g in-memoria
 ```
 
 #### Using Windows Subsystem for Linux (WSL)
+
 ```bash
 # In WSL Ubuntu
 sudo apt update
@@ -164,6 +177,7 @@ npm install -g in-memoria
 ## Verification
 
 ### Basic Verification
+
 ```bash
 # Check version
 in-memoria --version
@@ -179,6 +193,7 @@ in-memoria learn .
 ```
 
 ### Advanced Verification
+
 ```bash
 # Start MCP server in background
 in-memoria server &
@@ -195,18 +210,21 @@ pkill -f "in-memoria server"
 ### Shell Completion (Optional)
 
 #### Bash
+
 ```bash
 # Add to ~/.bashrc
 eval "$(in-memoria completion bash)"
 ```
 
-#### Zsh  
+#### Zsh
+
 ```bash
 # Add to ~/.zshrc
 eval "$(in-memoria completion zsh)"
 ```
 
 #### Fish
+
 ```bash
 # Add to ~/.config/fish/config.fish
 in-memoria completion fish | source
@@ -215,6 +233,7 @@ in-memoria completion fish | source
 ### Environment Variables
 
 #### Optional Configuration
+
 ```bash
 # Set custom database location
 export IN_MEMORIA_DB_PATH="$HOME/.in-memoria"
@@ -247,6 +266,7 @@ After installation, In Memoria creates:
 ### Common Issues
 
 #### Permission Errors (Linux/macOS)
+
 ```bash
 # Fix npm permissions
 mkdir ~/.npm-global
@@ -259,6 +279,7 @@ npm install -g in-memoria
 ```
 
 #### Node.js Version Issues
+
 ```bash
 # Check current version
 node --version
@@ -277,6 +298,7 @@ brew upgrade node
 #### Native Module Compilation Issues
 
 **Linux:**
+
 ```bash
 # Install build tools for better-sqlite3 compilation
 sudo apt-get install -y build-essential python3
@@ -290,6 +312,7 @@ npm rebuild better-sqlite3
 ```
 
 **macOS:**
+
 ```bash
 # Install Xcode Command Line Tools
 xcode-select --install
@@ -299,6 +322,7 @@ npm rebuild better-sqlite3
 ```
 
 **Windows:**
+
 ```powershell
 # Install Visual Studio Build Tools for native module compilation
 npm install --global windows-build-tools
@@ -324,6 +348,7 @@ npm list @in-memoria/linux-x64 @in-memoria/darwin-x64 @in-memoria/darwin-arm64 @
 ```
 
 **Known npm issue with optional dependencies:**
+
 ```bash
 # Clear everything and reinstall
 npm cache clean --force
@@ -334,6 +359,7 @@ npm install
 #### Version Mismatch Errors
 
 If you see "Native binding package version mismatch, expected 0.4.3":
+
 ```bash
 # This indicates platform package version mismatch
 npm cache clean --force
@@ -345,6 +371,7 @@ export NAPI_RS_ENFORCE_VERSION_CHECK=0
 ```
 
 #### Binary Download Issues
+
 ```bash
 # Clear npm cache
 npm cache clean --force
@@ -364,6 +391,7 @@ node -e "console.log(process.platform, process.arch)"
 ### Getting Help
 
 #### Check Logs
+
 ```bash
 # View installation logs
 npm install -g in-memoria --verbose
@@ -373,6 +401,7 @@ in-memoria --debug learn ./test-project
 ```
 
 #### Validate Installation
+
 ```bash
 # Full installation test
 npx @in-memoria/doctor
@@ -384,6 +413,7 @@ in-memoria --version    # Should show version
 ```
 
 #### Report Issues
+
 If installation fails:
 
 1. Check [known issues](https://github.com/pi22by7/In-Memoria/issues)
@@ -411,4 +441,4 @@ After successful installation:
 
 ---
 
-*Installation complete! Ready to give your AI tools persistent memory.*
+_Installation complete! Ready to give your AI tools persistent memory._

@@ -7,6 +7,7 @@ This guide covers integrating In Memoria with AI tools through the Model Context
 The Model Context Protocol (MCP) is an open standard that enables AI applications to securely access external data sources and tools. In Memoria implements MCP to provide 17 specialized tools that give AI assistants deep understanding of your codebase.
 
 ### MCP Benefits
+
 - **Standardized Communication**: Universal protocol across AI tools
 - **Secure Access**: Controlled, permission-based tool access
 - **Rich Context**: Structured data exchange beyond simple text
@@ -15,6 +16,7 @@ The Model Context Protocol (MCP) is an open standard that enables AI application
 ## Quick Setup
 
 ### 1. Start the MCP Server
+
 ```bash
 # Start In Memoria MCP server
 in-memoria server
@@ -26,9 +28,11 @@ in-memoria server
 ```
 
 ### 2. Configure Your AI Tool
+
 Choose your preferred AI assistant:
 
 #### Claude Desktop
+
 Add to `claude_desktop_config.json`:
 
 ```json
@@ -43,11 +47,13 @@ Add to `claude_desktop_config.json`:
 ```
 
 #### Claude CLI
+
 ```bash
 claude mcp add in-memoria -- npx in-memoria server
 ```
 
 ### 3. Verify Connection
+
 Your AI assistant will now have access to In Memoria's 17 tools. Test with:
 
 ```
@@ -59,11 +65,13 @@ Show me the architectural patterns in my codebase
 ### Claude Desktop Integration
 
 #### Configuration File Location
+
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
 - **Linux**: `~/.config/Claude/claude_desktop_config.json`
 
 #### Complete Configuration
+
 ```json
 {
   "mcpServers": {
@@ -76,13 +84,12 @@ Show me the architectural patterns in my codebase
       }
     }
   },
-  "allowedOrigins": [
-    "https://claude.ai"
-  ]
+  "allowedOrigins": ["https://claude.ai"]
 }
 ```
 
 #### Troubleshooting Claude Desktop
+
 ```bash
 # Check if Claude can find the server
 # Look for "In Memoria" in Claude's connected services
@@ -99,6 +106,7 @@ curl -X POST http://localhost:8080 \
 ### VS Code Integration
 
 #### Using MCP Extension
+
 1. Install the MCP extension for VS Code
 2. Add to `settings.json`:
 
@@ -115,6 +123,7 @@ curl -X POST http://localhost:8080 \
 ```
 
 #### Using Continue Extension
+
 ```json
 {
   "models": [...],
@@ -131,6 +140,7 @@ curl -X POST http://localhost:8080 \
 ### Cursor Integration
 
 #### Configuration
+
 Add to Cursor's MCP settings:
 
 ```json
@@ -150,42 +160,47 @@ Add to Cursor's MCP settings:
 ### Custom MCP Clients
 
 #### JavaScript/TypeScript Client
+
 ```typescript
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 async function connectToInMemoria() {
   const transport = new StdioClientTransport({
-    command: 'npx',
-    args: ['in-memoria', 'server']
+    command: "npx",
+    args: ["in-memoria", "server"],
   });
 
-  const client = new Client({
-    name: "my-client",
-    version: "1.0.0"
-  }, {
-    capabilities: {
-      tools: {}
+  const client = new Client(
+    {
+      name: "my-client",
+      version: "1.0.0",
+    },
+    {
+      capabilities: {
+        tools: {},
+      },
     }
-  });
+  );
 
   await client.connect(transport);
-  
+
   // List available tools
   const tools = await client.listTools();
-  console.log('Available tools:', tools);
+  console.log("Available tools:", tools);
 
   // Analyze codebase
   const result = await client.callTool({
-    name: 'analyze_codebase',
-    arguments: { path: '/path/to/project' }
+    name: "analyze_codebase",
+    arguments: { path: "/path/to/project" },
   });
-  
-  console.log('Analysis result:', result);
+
+  console.log("Analysis result:", result);
 }
 ```
 
 #### Python Client
+
 ```python
 import asyncio
 from mcp import ClientSession, StdioServerParameters
@@ -196,15 +211,15 @@ async def main():
         command="npx",
         args=["in-memoria", "server"]
     )
-    
+
     async with stdio_client(server_params) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
-            
+
             # List tools
             tools = await session.list_tools()
             print(f"Available tools: {[tool.name for tool in tools.tools]}")
-            
+
             # Analyze codebase
             result = await session.call_tool("analyze_codebase", {
                 "path": "/path/to/project"
@@ -222,6 +237,7 @@ In Memoria provides 17 specialized tools for AI assistants:
 ### Core Analysis Tools
 
 #### `analyze_codebase`
+
 Perform comprehensive analysis of a codebase including semantic concepts, patterns, and complexity metrics.
 
 ```typescript
@@ -258,6 +274,7 @@ Perform comprehensive analysis of a codebase including semantic concepts, patter
 ```
 
 #### `get_file_content`
+
 Retrieve file content with rich metadata including semantic analysis.
 
 ```typescript
@@ -302,6 +319,7 @@ Retrieve file content with rich metadata including semantic analysis.
 ```
 
 #### `get_project_structure`
+
 Get the hierarchical structure with intelligent analysis.
 
 ```typescript
@@ -340,6 +358,7 @@ Get the hierarchical structure with intelligent analysis.
 ```
 
 #### `search_codebase`
+
 Advanced search with semantic, text, and pattern-based queries.
 
 ```typescript
@@ -371,6 +390,7 @@ Advanced search with semantic, text, and pattern-based queries.
 ```
 
 #### `generate_documentation`
+
 Generate intelligent documentation based on learned patterns.
 
 ```typescript
@@ -396,6 +416,7 @@ Generate intelligent documentation based on learned patterns.
 ### Intelligence Tools
 
 #### `learn_codebase_intelligence`
+
 Build persistent knowledge from a codebase with detailed progress tracking.
 
 ```typescript
@@ -442,6 +463,7 @@ Build persistent knowledge from a codebase with detailed progress tracking.
 ```
 
 #### `get_semantic_insights`
+
 Discover code relationships and architectural concepts.
 
 ```typescript
@@ -473,6 +495,7 @@ Discover code relationships and architectural concepts.
 ```
 
 #### `get_pattern_recommendations`
+
 Get coding suggestions based on learned patterns.
 
 ```typescript
@@ -505,6 +528,7 @@ Get coding suggestions based on learned patterns.
 ```
 
 #### `predict_coding_approach`
+
 Predict implementation approach based on your patterns.
 
 ```typescript
@@ -528,6 +552,7 @@ Predict implementation approach based on your patterns.
 ```
 
 #### `get_developer_profile`
+
 Access your learned coding preferences and patterns.
 
 ```typescript
@@ -550,7 +575,7 @@ Access your learned coding preferences and patterns.
   "codingStyle": {
     "namingConventions": {
       "functions": "camelCase",
-      "components": "PascalCase", 
+      "components": "PascalCase",
       "constants": "UPPER_SNAKE_CASE"
     },
     "structuralPreferences": [
@@ -566,6 +591,7 @@ Access your learned coding preferences and patterns.
 ```
 
 #### `contribute_insights`
+
 Allow AI to contribute observations back to the knowledge base.
 
 ```typescript
@@ -597,6 +623,7 @@ Allow AI to contribute observations back to the knowledge base.
 ### Automation Tools
 
 #### `auto_learn_if_needed`
+
 Intelligently learn from codebase only when needed.
 
 ```typescript
@@ -637,6 +664,7 @@ Intelligently learn from codebase only when needed.
 ```
 
 #### `get_learning_status`
+
 Check current intelligence status without learning.
 
 ```typescript
@@ -661,6 +689,7 @@ Check current intelligence status without learning.
 ```
 
 #### `quick_setup`
+
 Complete setup for immediate AI agent use.
 
 ```typescript
@@ -712,6 +741,7 @@ Complete setup for immediate AI agent use.
 ### Monitoring Tools
 
 #### `get_system_status`
+
 Comprehensive system health and status monitoring.
 
 ```typescript
@@ -765,6 +795,7 @@ Comprehensive system health and status monitoring.
 ```
 
 #### `get_intelligence_metrics`
+
 Detailed intelligence data analysis.
 
 ```typescript
@@ -823,6 +854,7 @@ Detailed intelligence data analysis.
 ```
 
 #### `get_performance_status`
+
 System performance metrics and optional benchmarking.
 
 ```typescript
@@ -873,6 +905,7 @@ System performance metrics and optional benchmarking.
 ## Advanced MCP Usage
 
 ### Tool Composition
+
 AI assistants can combine multiple tools for complex analysis:
 
 ```typescript
@@ -884,6 +917,7 @@ AI assistants can combine multiple tools for complex analysis:
 ```
 
 ### Context-Aware Responses
+
 Tools provide rich context that AI assistants use for better responses:
 
 ```typescript
@@ -891,11 +925,12 @@ Tools provide rich context that AI assistants use for better responses:
 "Use try-catch for error handling"
 
 // AI gets your patterns and suggests:
-"Based on your codebase patterns (85% Result types vs 15% try-catch), 
+"Based on your codebase patterns (85% Result types vs 15% try-catch),
 consider using Result<T, E> types for consistency with your UserService and ApiService patterns"
 ```
 
 ### Real-Time Intelligence
+
 File watchers enable real-time intelligence updates:
 
 ```typescript
@@ -909,6 +944,7 @@ File watchers enable real-time intelligence updates:
 ## Configuration Options
 
 ### Server Configuration
+
 ```bash
 # Environment variables
 export IN_MEMORIA_PORT=8080
@@ -920,6 +956,7 @@ in-memoria server --port 8080 --debug --log-level debug
 ```
 
 ### Client Configuration
+
 ```json
 {
   "mcpServers": {
@@ -942,6 +979,7 @@ in-memoria server --port 8080 --debug --log-level debug
 ### Common Issues
 
 #### "Server Not Found"
+
 ```bash
 # Check if In Memoria is installed
 in-memoria --version
@@ -954,6 +992,7 @@ in-memoria server --test
 ```
 
 #### "Connection Timeout"
+
 ```bash
 # Increase timeout in client config
 {
@@ -966,6 +1005,7 @@ in-memoria metrics
 ```
 
 #### "Permission Errors"
+
 ```bash
 # Check file permissions
 ls -la ~/.in-memoria/
@@ -980,12 +1020,14 @@ IN_MEMORIA_LOG_LEVEL=debug in-memoria server
 ### Debug Tools
 
 #### MCP Inspector
+
 ```bash
 # Use MCP inspector for debugging
 npx @modelcontextprotocol/inspector npx in-memoria server
 ```
 
 #### Manual Testing
+
 ```bash
 # Test individual tools
 curl -X POST http://localhost:8080 \
@@ -997,6 +1039,7 @@ curl -X POST http://localhost:8080 \
 ```
 
 #### Log Analysis
+
 ```bash
 # Check server logs
 tail -f ~/.in-memoria/logs/server.log
@@ -1008,16 +1051,19 @@ tail -f ~/.in-memoria/logs/analysis.log
 ## Best Practices
 
 ### Performance Optimization
+
 1. **Learn Once**: Run `in-memoria learn` once, then use incremental updates
 2. **Smart Filtering**: Let In Memoria automatically filter irrelevant files
 3. **Resource Monitoring**: Check `in-memoria metrics` for performance insights
 
 ### Security Considerations
+
 1. **Local Processing**: All analysis happens locally by default
 2. **Permission Model**: Review file access permissions
 3. **Audit Logs**: Enable logging for security monitoring
 
 ### Team Usage
+
 1. **Shared Intelligence**: Version control `.in-memoria/` directory for team sharing
 2. **Consistent Setup**: Use identical MCP configurations across team
 3. **Regular Updates**: Schedule periodic re-learning for active projects
