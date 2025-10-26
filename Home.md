@@ -64,7 +64,7 @@ To learn more, explore the detailed documentation on the following pages:
 *   **[[Architecture]]**: A high-level overview of the system architecture, including the Rust Core, TypeScript Server, and storage solutions.
 *   **[[TypeScript Application]]**: A deep dive into the Node.js/TypeScript application that runs the MCP server and orchestrates the analysis.
 *   **[[Rust Core]]**: Detailed information about the high-performance Rust engine that powers the code analysis.
-*   **[[Walkthrough: Adding a New Language]]**: A step-by-step tutorial for contributors.
+*   **[[Walkthrough-Adding-A-New-Language]]**: A step-by-step tutorial for contributors.
 *   **[[Database Schema]]**: A detailed breakdown of the SQLite database schema.
 *   **[[Configuration]]**: An in-depth guide to configuring In Memoria.
 *   **[[MCP Tools]]**: A comprehensive guide for AI agents on how to use the tools provided by the In Memoria MCP server.
