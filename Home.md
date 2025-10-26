@@ -1,183 +1,72 @@
-# In Memoria Wiki
+# Welcome to the In Memoria Wiki!
 
-Welcome to the **In Memoria** documentation wiki! In Memoria is a persistent intelligence infrastructure that gives AI coding assistants memory across sessions through the Model Context Protocol (MCP).
-
-**AI coding tools suffer from session amnesia** - they forget everything between conversations, forcing you to repeatedly explain your codebase architecture, patterns, and preferences. In Memoria solves this by building persistent intelligence that AI assistants can access, giving them memory across sessions.
-
-## 🚀 Quick Start
-
-- **New to In Memoria?** Start with the [Getting Started Guide](Getting-Started)
-- **Want to understand the architecture?** Check out [Architecture Overview](Architecture)
-- **Ready to integrate?** See [MCP Integration Guide](MCP-Integration)
-- **Looking for examples?** Browse [Usage Examples](Usage-Examples)
-
-## 📖 Documentation Sections
-
-### 🎯 Core Concepts
-
-- [What is In Memoria?](What-is-In-Memoria) - Understanding the problem and solution
-- [Architecture Overview](Architecture) - System design and components
-- [Pattern Learning](Pattern-Learning) - How In Memoria learns from your code
-- [Memory Persistence](Memory-Persistence) - How knowledge persists across sessions
-
-### 🛠️ Setup & Usage
-
-- [Installation Guide](Installation) - Complete setup instructions
-- [Getting Started](Getting-Started) - Your first steps with In Memoria
-- [CLI Reference](CLI-Reference) - Command-line interface documentation
-- [Configuration](Configuration) - Customizing In Memoria behavior
-
-### 🔌 Integration
-
-- [MCP Integration](MCP-Integration) - Connecting AI tools via Model Context Protocol
-- [Claude Desktop Setup](Claude-Desktop-Setup) - Integrating with Claude Desktop
-- [VS Code Extension](VS-Code-Extension) - Using with VS Code
-- [API Reference](API-Reference) - Programming interfaces
-
-### 🧠 Intelligence Features
-
-- [Code Analysis](Code-Analysis) - Understanding codebase analysis capabilities
-- [Pattern Recognition](Pattern-Recognition) - How patterns are identified and learned
-- [Semantic Search](Semantic-Search) - Finding code by meaning, not keywords
-- [Developer Profiling](Developer-Profiling) - Learning your coding preferences
-
-### 🏗️ Development
-
-- [Contributing Guide](Contributing) - How to contribute to In Memoria
-- [Development Setup](Development-Setup) - Setting up the development environment
-- [Architecture Decisions](Architecture-Decisions) - Design choices and rationale
-- [Testing Guide](Testing) - Running and writing tests
-
-### 📚 Advanced Topics
-
-- [Performance Optimization](Performance) - Tuning for large codebases
-- [Multi-Language Support](Multi-Language-Support) - Language-specific features
-- [Team Usage](Team-Usage) - Sharing intelligence across teams
-- [Troubleshooting](Troubleshooting) - Common issues and solutions
-
-## 🔗 Quick Links
-
-- **Repository**: [github.com/pi22by7/In-Memoria](https://github.com/pi22by7/In-Memoria)
-- **NPM Package**: [npmjs.com/package/in-memoria](https://www.npmjs.com/package/in-memoria)
-- **Issues**: [Report bugs or request features](https://github.com/pi22by7/In-Memoria/issues)
-- **Discussions**: [Join the community discussion](https://github.com/pi22by7/In-Memoria/discussions)
-
-## 💡 Use Cases
-
-In Memoria solves real problems developers face with AI coding tools:
-
-### The Problem
-
-```bash
-# Without In Memoria
-You: "Refactor this function using our established patterns"
-AI: "What patterns? I don't know your codebase."
-You: *explains architecture for the 50th time*
-
-# With In Memoria
-You: "Refactor this function using our established patterns"
-AI: "Based on your preference for functional composition and naming conventions..."
-```
-
-### Individual Developers
-
-- **Persistent Context**: AI remembers your architectural decisions across sessions
-- **Style Learning**: Suggestions match your personal coding patterns
-- **Project Memory**: Previous conversations inform current development
-- **Pattern Recognition**: AI learns your code structure and naming conventions
-
-### Development Teams
-
-- **Shared Intelligence**: Team patterns are learned and applied consistently
-- **Onboarding**: New developers get AI assistance with team conventions
-- **Knowledge Preservation**: Architectural decisions persist beyond individual sessions
-- **Code Consistency**: AI suggestions align with team patterns
-
-### Enterprise Usage
-
-- **Pattern Compliance**: AI understands enterprise coding standards
-- **Security Awareness**: Built-in understanding of security and compliance patterns
-- **Scale Handling**: Efficiently processes large, complex codebases
-- **Privacy First**: All intelligence stored locally, no data sent to external services
-
-## 🎬 Getting Started in 5 Minutes
-
-```bash
-# 1. Install and start the MCP server
-npx in-memoria server
-
-# 2. Learn from your codebase
-npx in-memoria learn ./your-project
-
-# 3. Connect your AI tool (e.g., Claude Desktop)
-# Add to claude_desktop_config.json:
-{
-  "mcpServers": {
-    "in-memoria": {
-      "command": "npx",
-      "args": ["in-memoria", "server"]
-    }
-  }
-}
-
-# 4. Start using AI with persistent memory!
-# Your AI now remembers your patterns across sessions
-```
-
-## 🔧 Core Features
-
-### 17 MCP Tools for AI Assistants
-
-In Memoria provides a comprehensive toolkit that AI assistants can use to understand and work with your codebase:
-
-**Getting Started Tools**
-
-- `get_learning_status` - Check what intelligence exists for a project
-- `auto_learn_if_needed` - Automatically learn from codebase if no intelligence exists
-- `quick_setup` - Initialize In Memoria for a new project
-
-**Code Analysis Tools**
-
-- `analyze_codebase` - Architectural overview, complexity metrics, and language breakdown
-- `get_file_content` - Rich file content with metadata and analysis
-- `get_project_structure` - Directory hierarchy and organization pattern analysis
-- `search_codebase` - Semantic search that finds code by meaning, not keywords
-
-**Pattern Intelligence Tools**
-
-- `get_pattern_recommendations` - Coding suggestions matching your established style
-- `predict_coding_approach` - Problem-solving predictions based on your patterns
-- `get_developer_profile` - Access learned coding preferences and decision patterns
-- `get_semantic_insights` - Code relationship discovery and architectural concepts
-
-**Learning & Memory Tools**
-
-- `learn_codebase_intelligence` - Manually trigger codebase analysis
-- `contribute_insights` - Allow AI to add observations to the knowledge base
-- `generate_documentation` - Create docs that understand project patterns
-
-### Multi-Language AST Parsing
-
-Native Tree-sitter parsing for 12 programming languages:
-
-- **Web**: TypeScript, JavaScript, Svelte, Vue
-- **Backend**: Python, Rust, Go, Java, C/C++, C#
-- **Data**: SQL
-
-### High-Performance Architecture
-
-- **Rust Core**: Tree-sitter parsing, ML pattern learning, semantic analysis
-- **TypeScript MCP Layer**: Server implementation and developer experience
-- **Local Storage**: SQLite + SurrealDB for complete privacy
-- **Smart Filtering**: Automatic exclusion of `node_modules/`, `dist/`, `.next/`, build artifacts
-
-## 🤝 Community & Support
-
-- **GitHub Discussions**: Ask questions and share ideas
-- **Issue Tracker**: Report bugs and request features
-- **Contributing**: Help improve In Memoria
-- **Discord**: Real-time community chat (coming soon)
+This wiki provides a comprehensive guide to the "In Memoria" project, its architecture, and how to contribute. "In Memoria" is a sophisticated, local-first tool designed to provide persistent intelligence to AI coding assistants, effectively giving them a long-term memory about your codebase.
 
 ---
 
-_In Memoria gives your AI tools the memory they've been missing. Transform your development workflow with persistent intelligence today._
+## 1. The Problem: Session Amnesia
+
+AI coding assistants like Claude, Copilot, and Cursor are powerful, but they suffer from a critical limitation: **amnesia**. Each new session starts from a blank slate. You must repeatedly explain your project's architecture, coding conventions, and established patterns. This is not only repetitive but also highly inefficient, consuming valuable time and tokens as the AI re-analyzes your code from scratch in every interaction.
+
+The result is generic advice that often clashes with your project's specific style, leading to a frustrating and disjointed developer experience.
+
+## 2. The Solution: Persistent, Local-First Intelligence
+
+"In Memoria" solves this problem by acting as a **Model Context Protocol (MCP) server**. It runs entirely on your local machine, ensuring your code never leaves your control.
+
+#### What is the Model Context Protocol (MCP)?
+
+MCP is a standardized communication interface that allows AI models to connect with external tools and data sources. "In Memoria" implements this protocol to provide a persistent knowledge base about your code that AI agents can query. It acts as a specialized sidecar, equipping the AI with deep, contextual knowledge about your project.
+
+#### How It Works
+
+1.  **Analyze**: In Memoria performs a deep analysis of your codebase, parsing the source code to understand its structure, semantics, and style.
+2.  **Learn**: It identifies and learns recurring patterns, naming conventions, architectural choices, and even your personal coding habits.
+3.  **Store**: This learned intelligence is saved persistently in a local SQLite database within your project directory.
+4.  **Serve**: It runs a local MCP server that exposes this knowledge base to AI agents through a rich set of specialized tools.
+
+When an AI agent needs context, it queries "In Memoria" to get instant, relevant, and style-consistent information, eliminating the need for repeated explanations and enabling a truly collaborative partnership.
+
+---
+
+## 3. Core Features in Detail
+
+*   **Deep Code Analysis**: Using `tree-sitter`, In Memoria parses 11 different languages to build a detailed Abstract Syntax Tree (AST). This goes beyond simple text matching, allowing the engine to understand the code's grammatical structure. See the [[Rust Core]] page for more.
+
+*   **Intelligent Pattern Learning**: The system uses statistical analysis to identify recurring patterns in your code. This includes:
+    *   **Naming Conventions**: Learns whether you use `camelCase`, `snake_case`, or `PascalCase` for functions, classes, and variables.
+    *   **Structural Patterns**: Detects architectural choices like MVC, Layered Architecture, or if you prefer a component-based structure.
+    *   **Implementation Patterns**: Recognizes common software design patterns like the Singleton, Factory, or Observer patterns.
+
+*   **Project Blueprints**: The `get_project_blueprint` tool provides a token-efficient summary of the entire project, including the detected technology stack, primary language, application entry points, and key directories. This allows an AI agent to get oriented in seconds.
+
+*   **Smart File Routing**: The `predict_coding_approach` tool can map a high-level task (e.g., "add password reset functionality") to the specific files that are most relevant to that feature, guiding the AI to the correct location for the changes.
+
+*   **Semantic Search**: By generating vector embeddings for your code, In Memoria enables semantic search. This allows you to search for code based on its *meaning* and *intent*, not just keywords. For example, searching for "function to get user data" can find a function named `fetchUserProfile`.
+
+*   **Persistent Work Memory**: The system tracks your work across sessions, including which files you were working on, what feature you were implementing, and architectural decisions you made. This allows an AI to pick up right where you left off.
+
+---
+
+## 4. Who Is It For?
+
+*   **Individual Developers**: Enhance your personal productivity by giving your AI assistant a perfect memory of your own coding style and architectural decisions.
+*   **Development Teams**: Share the `in-memoria.db` file to ensure every team member (and their AI assistant) is working with the same set of conventions and patterns, promoting consistency across the entire project.
+*   **AI Agent Developers**: Leverage In Memoria as a powerful infrastructure component to build more context-aware and intelligent developer tools.
+
+---
+
+## 5. Wiki Navigation
+
+To learn more, explore the detailed documentation on the following pages:
+
+*   **[[Getting Started]]**: Instructions on how to install, build, and run the project.
+*   **[[Architecture]]**: A high-level overview of the system architecture, including the Rust Core, TypeScript Server, and storage solutions.
+*   **[[TypeScript Application]]**: A deep dive into the Node.js/TypeScript application that runs the MCP server and orchestrates the analysis.
+*   **[[Rust Core]]**: Detailed information about the high-performance Rust engine that powers the code analysis.
+*   **[[Walkthrough: Adding a New Language]]**: A step-by-step tutorial for contributors.
+*   **[[Database Schema]]**: A detailed breakdown of the SQLite database schema.
+*   **[[Configuration]]**: An in-depth guide to configuring In Memoria.
+*   **[[MCP Tools]]**: A comprehensive guide for AI agents on how to use the tools provided by the In Memoria MCP server.
+*   **[[MCP Integration]]**: A guide for connecting AI tools and editors to the In Memoria server.
+*   **[[Contributing]]**: Guidelines for contributing to the In Memoria project.
