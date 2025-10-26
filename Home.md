@@ -1,6 +1,6 @@
 # Welcome to the In Memoria Wiki!
 
-This wiki provides a comprehensive guide to the "In Memoria" project, its architecture, and how to contribute. "In Memoria" is a sophisticated, local-first tool designed to provide persistent intelligence to AI coding assistants, effectively giving them a long-term memory about your codebase.
+This wiki provides a comprehensive guide to the "In Memoria" project, its architecture, and how to contribute. "In Memoria" is a sophisticated, local-first tool designed to provide persistent intelligence to AI coding assistants, effectively giving them a long-term memory about your codebase. Note: This wiki is automatically generated via AI agents (Gemini CLI, Claude Code, etc.); inaccuracies may be present, please report any you find.
 
 ---
 
