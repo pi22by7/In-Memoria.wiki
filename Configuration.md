@@ -47,24 +47,13 @@ This file contains settings that are specific to the project being analyzed.
 *   `intelligence`: Toggles for core In Memoria features.
     *   `enableRealTimeAnalysis`: If `true`, the file watcher will analyze changes as they happen.
     *   `enablePatternLearning`: If `true`, the system will learn and update coding patterns.
-    *   `vectorEmbeddings`: If `true`, enables semantic search capabilities (may require an OpenAI API key).
+    *   `vectorEmbeddings`: If `true`, enables semantic search capabilities using local embeddings.
 *   `watching`: Configuration for the file watcher.
     *   `patterns`: An array of glob patterns for the files to watch.
     *   `ignored`: An array of glob patterns for files and directories to ignore.
     *   `debounceMs`: The delay (in milliseconds) to wait after a file change before triggering an analysis, to prevent excessive processing while typing.
 *   `mcp`: Settings for the MCP server.
     *   `serverPort`: The port on which the MCP server will listen for connections from AI agents.
-
-### `.env` File
-
-If you choose to use features that require an API key (like enhanced vector embeddings with OpenAI), the interactive setup will create a `.env` file inside the `.in-memoria/` directory.
-
-```
-# .in-memoria/.env
-OPENAI_API_KEY=sk-...
-```
-
-**IMPORTANT**: You should add `.in-memoria/.env` to your project's `.gitignore` file to avoid committing your secret API key to version control.
 
 ## Global Configuration (`src/config/config.ts`)
 
@@ -85,10 +74,6 @@ export interface InMemoriaConfig {
   performance: {
     batchSize: number;
     maxConcurrentFiles: number;
-    // ...
-  };
-  api: {
-    openaiApiKey?: string;
     // ...
   };
   analysis: {
@@ -114,6 +99,6 @@ You can override many of the default settings using environment variables. This 
 *   `IN_MEMORIA_REQUEST_TIMEOUT`: The timeout in milliseconds for external API requests (default: `30000`).
 *   `IN_MEMORIA_LOG_LEVEL`: Sets the logging verbosity. Can be `error`, `warn`, `info`, or `debug` (default: `info`).
 *   `IN_MEMORIA_PERFORMANCE_LOGGING`: Set to `true` to enable detailed performance logging.
-*   `OPENAI_API_KEY`: Your OpenAI API key. This is the preferred way to provide the key.
+*   `IN_MEMORIA_VECTOR_DB_PATH`: Overrides the path for the vector embeddings database (default: `in-memoria-vectors.db`).
 
 Environment variables always take precedence over settings in `config.json` or the default configuration.

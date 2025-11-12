@@ -15,7 +15,7 @@ The overall data flow and component interaction can be visualized as follows:
                                               ▼                           │  • Blueprint System │
                                    ┌────────────────────┐               └───────────────────┘
                                    │ SQLite (persistent)  │
-                                   │ SurrealDB (in-mem)   │
+                                   │ SurrealDB (persist.) │
                                    └────────────────────┘
 ```
 
@@ -32,7 +32,7 @@ A typical end-to-end execution flow for learning and then querying intelligence 
 7.  **Analysis**: The collection of concepts is passed to the analysis modules (`ComplexityAnalyzer`, `RelationshipLearner`, etc.) to generate metrics and link concepts together.
 8.  **Pattern Learning**: The `PatternLearningEngine` analyzes the concepts and code to discover naming, structural, and implementation patterns.
 9.  **Return to TypeScript**: The results (concepts, patterns, metrics) are returned to the TypeScript layer.
-10. **Storage**: The `SQLiteDatabase` class in the TypeScript layer saves the structured data (concepts, patterns) to the `in-memoria.db` file. The `SemanticVectorDB` generates embeddings for key concepts and stores them in the in-memory SurrealDB instance.
+10. **Storage**: The `SQLiteDatabase` class in the TypeScript layer saves the structured data (concepts, patterns) to the `in-memoria.db` file. The `SemanticVectorDB` generates embeddings for key concepts and stores them in the persistent SurrealDB instance.
 11. **Querying**: Later, an AI agent sends a `call-tool` request (e.g., `get_pattern_recommendations`) to the MCP server.
 12. **Retrieval**: The corresponding tool implementation in TypeScript queries the SQLite and/or SurrealDB databases to retrieve the relevant learned intelligence.
 13. **Response**: The retrieved intelligence is formatted and sent back to the AI agent as the tool's response.
@@ -65,7 +65,7 @@ This layer acts as the orchestrator and the main interface to the outside world.
 *   **Key Components**:
     *   **MCP Server (`src/mcp-server/server.ts`)**: The `CodeCartographerMCP` class is the central component. It initializes all other TypeScript components and sets up request handlers for the MCP `Server` from the `@modelcontextprotocol/sdk`. Its most important method is `routeToolCall`, which acts as a giant `switch` statement, delegating tool calls to the appropriate service.
     *   **Engines (`src/engines/`)**: The `SemanticEngine` and `PatternEngine` are TypeScript classes that provide a clean, high-level API for interacting with the Rust core. They are responsible for calling the `napi-rs` bound functions and handling the data that is passed back and forth. They also implement a `CircuitBreaker` pattern (`src/utils/circuit-breaker.ts`) to gracefully handle cases where the Rust native module might fail, allowing the application to continue with reduced functionality.
-    *   **Storage (`src/storage/`)**: This layer provides an abstraction over the physical databases. The `SQLiteDatabase` class uses `better-sqlite3` to offer methods like `insertSemanticConcept`, hiding the raw SQL. The `SemanticVectorDB` class configures and interacts with the `surrealdb` instance, handling the generation of embeddings (either locally or via OpenAI) and performing similarity searches.
+    *   **Storage (`src/storage/`)**: This layer provides an abstraction over the physical databases. The `SQLiteDatabase` class uses `better-sqlite3` to offer methods like `insertSemanticConcept`, hiding the raw SQL. The `SemanticVectorDB` class configures and interacts with the `surrealdb` instance, handling the generation of embeddings locally using transformers.js and performing similarity searches.
 
 ### Storage Layer
 
@@ -76,7 +76,7 @@ In Memoria uses a hybrid, local-first storage approach.
     *   `developer_patterns`: Stores learned patterns like naming conventions.
     *   `feature_map`, `entry_points`, `key_directories`: Store the project blueprint data.
     *   See the [[Database Schema]] page for a full breakdown.
-*   **SurrealDB (In-Memory)**: This is used as a high-speed vector database for semantic search. When the server starts, it initializes an in-memory SurrealDB instance. When code is analyzed, vector embeddings are generated and stored here. Because it's in-memory, the index must be rebuilt on each server start, but this allows for extremely fast similarity searches without a separate, heavy database server.
+*   **SurrealDB (Persistent)**: This is used as a high-speed vector database for semantic search. The system uses SurrealDB with the SurrealKV storage engine, persisting vector embeddings to `in-memoria-vectors.db/`. When code is analyzed, vector embeddings are generated locally using transformers.js (all-MiniLM-L6-v2 model) and stored persistently. This allows for extremely fast similarity searches without a separate database server, and embeddings are retained across server restarts.
 
 ### NAPI Bindings (`src/rust-bindings.ts`)
 

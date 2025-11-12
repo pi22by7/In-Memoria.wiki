@@ -85,9 +85,9 @@ This layer is responsible for all data persistence.
 
 *   **`migrations.ts`**: The `DatabaseMigrator` class is responsible for evolving the database schema over time. It contains a series of migration scripts, each with an `up` (and sometimes `down`) SQL command. When the application starts, it checks the current database version and applies any pending migrations in order, ensuring the schema is always correct.
 
-*   **`vector-db.ts`**: The `SemanticVectorDB` class is a wrapper around `surrealdb`. It is configured to run in-memory (`mem://`). Its key responsibilities are:
-    1.  **Generating Embeddings**: The `generateEmbedding` method will first try to use the OpenAI API if a key is provided. If the API call fails or no key is present, it falls back to using a local model (`Xenova/all-MiniLM-L6-v2`) via the `@xenova/transformers` library.
-    2.  **Storing and Searching**: It provides methods like `storeCodeEmbedding` and `findSimilarCode` to manage the vector index.
+*   **`vector-db.ts`**: The `SemanticVectorDB` class is a wrapper around `surrealdb`. It is configured to use persistent storage with SurrealKV (`surrealkv://in-memoria-vectors.db`). Its key responsibilities are:
+    1.  **Generating Embeddings**: The `generateEmbedding` method uses a local embedding model (`Xenova/all-MiniLM-L6-v2`) via the `@xenova/transformers` library. All embeddings are generated locally without any external API calls.
+    2.  **Storing and Searching**: It provides methods like `storeCodeEmbedding` and `findSimilarCode` to manage the persistent vector index. Embeddings are retained across server restarts.
 
 ---
 
